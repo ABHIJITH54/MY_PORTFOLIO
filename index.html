@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Full Stack Developer & Data Scientist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, #667eea33 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #764ba233 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, #4facfe33 0%, transparent 50%);
+            animation: bgShift 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background: radial-gradient(circle at 20% 50%, #667eea33 0%, transparent 50%),
+                            radial-gradient(circle at 80% 20%, #764ba233 0%, transparent 50%),
+                            radial-gradient(circle at 40% 80%, #4facfe33 0%, transparent 50%);
+            }
+            100% {
+                background: radial-gradient(circle at 80% 30%, #667eea33 0%, transparent 50%),
+                            radial-gradient(circle at 20% 70%, #764ba233 0%, transparent 50%),
+                            radial-gradient(circle at 60% 20%, #4facfe33 0%, transparent 50%);
+            }
+        }
+
+     
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 10px 30px;
+            border: 1px solid var(--glass-border);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #4facfe;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+     
+        section {
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        
+        .hero {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .role-description {
+            font-size: 1.3rem;
+            color: #4facfe;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.7s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+       
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+       
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 172, 254, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #4facfe;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(79, 172, 254, 0.1);
+            color: #4facfe;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(79, 172, 254, 0.2);
+            transform: scale(1.05);
+        }
+
+       
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-header {
+            padding: 30px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-link {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #667eea;
+        }
+
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+      
+        .resume-section {
+            text-align: center;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 40px;
+            background: var(--secondary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .contact-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-link {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #667eea;
+        }
+
+        .contact-form-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.2);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-1 {
+            top: 20%;
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            top: 60%;
+            right: 10%;
+            width: 15px;
+            height: 15px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            animation-delay: 2s;
+        }
+
+        .floating-3 {
+            bottom: 20%;
+            left: 20%;
+            width: 25px;
+            height: 25px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            animation-delay: 4s;
+        }
+
+     
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            nav {
+                padding: 8px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            section {
+                padding: 80px 5% 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+ 
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Abhijith M S</h1>
+            <p class="subtitle">Full Stack Developer & Data Scientist</p>
+            <!-- <p class="role-description">Python Developer • React Specialist • ML Engineer</p> -->
+            <p class="description">
+                Crafting innovative web experiences and intelligent, data-driven solutions — building the future, one line of code at a time.
+            </p>
+            <a href="#projects" class="cta-button">Explore My Work</a>
+        </div>
+    </section>
+
+    
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-card">
+                        <div class="avatar">
+                           
+                            <img src="myphoto.jpg" alt="Your Name" onerror="this.style.display='none'; this.parentNode.innerHTML='PY';">
+                        </div>
+                        <!-- <h3>Python Developer</h3> -->
+                        <p>Data Scientist and Python Full stack Developer</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>
+                        I’m a passionate <strong>Full Stack Developer</strong> and <strong>Data Scientist</strong> who thrives on building 
+                        end-to-end solutions that blend seamless user experiences with powerful backend systems.  
+                        With expertise in <strong>Python, Django, and React</strong>, I develop scalable, high-performance applications 
+                        that bring ideas to life.
+                    </p>
+                    <p>
+                        My data science journey is driven by curiosity and problem-solving — from collecting and 
+                        preprocessing raw data to designing and deploying <strong>machine learning</strong> and <strong>deep learning</strong> models.  
+                        I specialize in transforming complex datasets into actionable insights and impactful visualizations.
+                    </p>
+                    <p>
+                        Beyond coding, I actively explore the latest advancements in <strong>AI</strong> and contribute to 
+                        open-source projects, aiming to create tools and technologies that empower the developer community.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Skills</h2>
+                <p>Technologies I work with to build amazing solutions</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3>Backend Development</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Fast Api</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>Frontend Development</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>Data Science & ML</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">OpenCV</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>AI & Analytics</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning</span>
+                        <span class="skill-tag">GenAI</span>
+                        <span class="skill-tag">Power BI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Some of my recent work showcasing different technologies</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">IT Support Chatbot</h3>
+                        <p class="project-description">
+                            Developed an IT Support Chatbot powered by LangGraph-based AI Agents and Retrieval-Augmented Generation (RAG). 
+                            Integrated semantic search with ChromaDB and nomic-embed-text, and connected both local and API-based LLMs 
+                            using ChatGroq (OpenAI/OSS20B). Built the backend with FastAPI, a responsive frontend with React, and 
+                            implemented intelligent query routing for IT issue resolution and general support.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">RAG</span>
+                            <span class="tech-tag">ChromaDB</span>
+                            <span class="tech-tag">nomic-embed-text</span>
+                            <span class="tech-tag">ChatGroq (OpenAI/OSS20B)</span>
+                            <span class="tech-tag">LLM</span>
+                            <span class="tech-tag">AI Agents</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Voice-Driven AI Assistant</h3>
+                        <p class="project-description">
+                          Developed a real-time voice assistant using FastAPI, Rasa for intent detection, and Mistral LLM (OpenRouter) for fallback.
+                           Integrated Whisper for speech-to-text, gTTS for speech synthesis, and confidence-based routing between Rasa and Mistral LLM.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Rasa</span>
+                            <span class="tech-tag">Mistral</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Whisper</span>
+                            <span class="tech-tag">gTTS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Multimodal Medical Diagnosis Assistant</h3>
+                        <p class="project-description">
+                             Created an AI assistant combining ResNet101 for medical image analysis with NLP for symptom interpretation.
+                             Integrated outputs for combined diagnosis suggestions.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">ResNet101</span>
+                            <span class="tech-tag">Deep Learning</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">transfer model</span>
+                            <span class="tech-tag">Random Forest</span>
+                            <span class="tech-tag">Streamlit</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Cybersecurity Threat Dashboard</h3>
+                        <p class="project-description">
+                             Designed a Power BI dashboard visualizing cyberattacks (2015–2024) by type, region, and industry.
+                              Analyzed financial loss and affected users with interactive charts, maps, and filters.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PowerBI</span>
+
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Loan Approval Prediction Model</h3>
+                        <p class="project-description">
+                            Built a Random Forest model to predict loan approvals using applicant data (income, credit score, debt ratio, etc.).
+                             Deployed via Streamlit for real-time predictions.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Streamlit</span>
+                            <span class="tech-tag">RandomForest</span>
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" class="resume-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Download Resume</h2>
+                <p>Get a detailed overview of my experience and qualifications</p>
+            </div>
+            <a href="#" class="download-btn" onclick="downloadResume()">
+                <span>📄</span>
+                Download Resume (PDF)
+            </a>
+        </div>
+    </section>
+
+    
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Let's collaborate and build something amazing together</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>abhijithms216@gmail.com</p>
+                        <a href="mailto:abhijithms216@gmail.com" class="contact-link">Send Email</a>
+                    </div>
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">📱</div>
+                        <h3>Phone</h3>
+                        <p>+91 8089338764</p>
+                        <a href="tel:+918089338764" class="contact-link">Call Now</a>
+                    </div>
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">💼</div>
+                        <h3>LinkedIn</h3>
+                        <p>Connect with me professionally</p>
+                        <a href="https://www.linkedin.com/in/abhijithms8089/" class="contact-link">View Profile</a>
+                    </div>
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon">💻</div>
+                        <h3>GitHub</h3>
+                        <p>Check out my code repositories</p>
+                        <a href="https://github.com/ABHIJITH54" class="contact-link">View GitHub</a>
+                    </div>
+                </div>
+                <div class="contact-form-section">
+                    <form class="contact-form fade-in">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                        <p id="contactThanks" style="display:none;margin-top:12px;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+       
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop <= 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        
+        function downloadResume() {
+         
+            const resumeUrl = 'Abhijith_resume_updated.pdf'; 
+            
+           
+            const link = document.createElement('a');
+            link.href = resumeUrl;
+            link.download = 'Abhijith_resume_updated.pdf'; 
+            link.target = '_blank';
+            
+            
+            fetch(resumeUrl, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    } else {
+                        throw new Error('File not found');
+                    }
+                })
+                .catch(() => {
+                    
+                    createSampleResume();
+                });
+        }
+
+       
+        function createSampleResume() {
+            const resumeContent = `
+FULL STACK DEVELOPER & DATA SCIENTIST
+=====================================
+
+[Your Name]
+Email: your.email@example.com
+Phone: +91 XXXXX XXXXX
+Location: Your Location
+LinkedIn: linkedin.com/in/yourprofile
+GitHub: github.com/yourusername
+
+PROFESSIONAL SUMMARY
+====================
+Experienced Full Stack Developer and Data Scientist with expertise in Python, Django, React, 
+and Machine Learning. Passionate about creating scalable web applications and extracting 
+actionable insights from complex datasets.
+
+TECHNICAL SKILLS
+================
+• Backend Development: Python, Django, MySQL, REST APIs
+• Frontend Development: React, JavaScript, HTML5, CSS3, Bootstrap
+• Data Science & ML: TensorFlow, Scikit-learn, Pandas, NumPy, OpenCV
+• AI & Analytics: Machine Learning, Deep Learning, GenAI, Power BI
+• Tools & Technologies: Git, Docker, AWS, Linux
+
+PROFESSIONAL EXPERIENCE
+=======================
+[Your Job Title] - [Company Name] | [Start Date] - [End Date]
+• [Achievement 1 - e.g., Developed full-stack web application serving 10,000+ users]
+• [Achievement 2 - e.g., Implemented ML models improving prediction accuracy by 25%]
+• [Achievement 3 - e.g., Led team of 3 developers in agile development process]
+
+[Previous Job Title] - [Previous Company] | [Start Date] - [End Date]
+• [Achievement 1]
+• [Achievement 2]
+• [Achievement 3]
+
+PROJECTS
+========
+E-Commerce Platform
+• Built full-stack e-commerce solution using Django and React
+• Integrated payment processing and inventory management
+• Technologies: Django, React, MySQL, Bootstrap
+
+Predictive Analytics Dashboard  
+• Developed ML-powered dashboard for sales forecasting
+• Created interactive visualizations using Power BI
+• Technologies: TensorFlow, Pandas, Power BI, Python
+
+Computer Vision Application
+• Built real-time object detection system using deep learning
+• Achieved 95% accuracy in object classification
+• Technologies: OpenCV, TensorFlow, Deep Learning
+
+AI Chatbot Platform
+• Developed intelligent conversational AI using GenAI
+• Implemented natural language processing capabilities
+• Technologies: GenAI, Django, React, NLP
+
+EDUCATION
+=========
+[Your Degree] in [Field] - [University Name] | [Year]
+• Relevant Coursework: Data Structures, Machine Learning, Web Development
+
+CERTIFICATIONS
+=============
+• [Certification Name] - [Issuing Organization] | [Year]
+• [Certification Name] - [Issuing Organization] | [Year]
+
+ACHIEVEMENTS
+============
+• [Achievement 1 - e.g., Winner of hackathon/coding competition]
+• [Achievement 2 - e.g., Published research paper/technical blog]
+• [Achievement 3 - e.g., Open source contributions]
+            `;
+
+            
+            const element = document.createElement('a');
+            const file = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
+            element.href = URL.createObjectURL(file);
+            element.download = 'Your_Name_Resume.txt';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            
+            
+            alert('Sample resume downloaded! To use your actual PDF resume:\n\n1. Save your resume as "your-resume.pdf"\n2. Upload it to the same folder as this HTML file\n3. The download will automatically use your PDF file');
+        }
+
+       
+        function typeText(element, text, speed = 50) {
+            element.textContent = '';
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        }
+
+       
+        window.addEventListener('load', () => {
+            const heroTitle = document.querySelector('.hero h1');
+            const originalText = heroTitle.textContent;
+            typeText(heroTitle, originalText, 80);
+        });
+
+       
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            document.querySelectorAll('.floating-element').forEach((element, index) => {
+                const speed = (index + 1) * 0.3;
+                element.style.transform = `translateY(${rate * speed}px)`;
+            });
+        });
+
+        
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(2deg)';
+            });
+            
+            tag.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        
+        // document.querySelector('.contact-form').addEventListener('submit', function(e) {
+        //     e.preventDefault();
+            
+         
+        //     const formData = new FormData(this);
+        //     const name = this.querySelector('input[type="text"]').value;
+        //     const email = this.querySelector('input[type="email"]').value;
+        //     const subject = this.querySelector('input[type="text"]:nth-of-type(2)').value;
+        //     const message = this.querySelector('textarea').value;
+            
+            
+        //     if (!name || !email || !subject || !message) {
+        //         alert('Please fill in all fields');
+        //         return;
+        //     }
+            
+            
+        //     const submitBtn = this.querySelector('.submit-btn');
+        //     const originalText = submitBtn.textContent;
+        //     submitBtn.textContent = 'Sending...';
+        //     submitBtn.disabled = true;
+            
+            
+        //     setTimeout(() => {
+        //         alert(`Thank you ${name}! Your message has been sent successfully. I'll get back to you soon.`);
+        //         this.reset();
+        //         submitBtn.textContent = originalText;
+        //         submitBtn.disabled = false;
+        //     }, 2000);
+        // });
+       document.addEventListener('DOMContentLoaded', () => {
+        const contactForm = document.querySelector('.contact-form');
+        if (!contactForm) return;
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = this.querySelector('input[placeholder="Your Name"]').value.trim();
+            const email = this.querySelector('input[placeholder="Your Email"]').value.trim();
+            const subject = this.querySelector('input[placeholder="Subject"]').value.trim();
+            const message = this.querySelector('textarea[placeholder="Your Message"]').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert(`Thank you, ${name}! Your message has been sent successfully. I'll get back to you soon.`);
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    });
+       
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    const offsetTop = targetSection.getBoundingClientRect().top + window.pageYOffset - 80;
+                    
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+      
+        let particles = [];
+        
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                background: #4facfe;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 999;
+                left: ${x}px;
+                top: ${y}px;
+                opacity: 1;
+                animation: particleFade 1s ease-out forwards;
+            `;
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 1000);
+        }
+
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particleFade {
+                0% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(0) translateY(-50px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+    
+        let lastParticleTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastParticleTime > 100) {
+                createParticle(e.clientX, e.clientY);
+                lastParticleTime = now;
+            }
+        });
+    </script>
+</body>
+</html>
